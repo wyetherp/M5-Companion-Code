@@ -125,20 +125,52 @@ The next step is the fun part: deciding what you want your computer to become.
 
 ## Make it yours
 
-Now that the setup is complete, you can reuse it to upload new versions of the code.
+Save a copy of the original working PIP sketch so you can always return to it. You can make a completely new companion or customize the one you already have. Copy the prompt below into ChatGPT, Claude, or another coding assistant. It will start by asking what you want to build, then help turn your ideas into a program. You do not need to paste any existing code.
 
-Save the original working PIP sketch as a backup. Open a copy in ChatGPT, Claude, or another coding assistant, and describe a small change you want to make. For example:
+### Design your own companion with AI
 
 ```text
-I'm using an M5Stack FIRE v2.7 with Arduino IDE.
+Act as my CRUMB building partner. Help me design a computer
+companion that is useful or fun for me. I'm a beginner using
+Arduino IDE and an M5Stack FIRE v2.7.
 
-Here is my working PIP sketch. Please keep its existing hardware setup,
-screen rotation, buttons, speaker, and RGB LED pin unchanged.
+Start by asking: "What would you like your M5 computer to do?"
+Ask one question at a time and wait for my answer. Do not
+generate code until we have agreed on what we are building.
+If I'm unsure, offer a few ideas: a study timer, a character,
+a game, a reminder, or a controller for another computer.
 
-Change the greeting to "Ready to work!" and make the idle lights blue.
-Return the complete Arduino sketch so I can paste it into the IDE.
+Help me decide:
+- What purpose the companion should serve.
+- What it should look like and how it should behave.
+- What the three buttons should do.
+- Whether it needs sounds, lights, sensors or connectivity.
 
-[Paste the existing PIP code here.]
+Confirm my exact M5 model before writing hardware-specific
+code. Explain any limitations and suggest a simple first
+version. Start offline unless I ask for connectivity. If an
+idea needs an extra sensor, another computer or a cloud AI
+service, explain that before we build it.
+
+When we agree on a design, give me a complete, copy-paste
+Arduino .ino sketch, the required libraries and board
+selection, and short instructions for uploading and testing.
+For the FIRE v2.7, use M5Unified and M5GFX for its hardware.
+Use Adafruit NeoPixel if we need its 10 RGB LEDs on GPIO 15.
+Use M5.update() for buttons and M5.Speaker.tone() for sound.
+Keep the display in 320 x 240 landscape (rotation 0, with
+a width/height check for older library versions). Use unique
+color names to avoid conflicts with M5GFX.
+
+I can start from scratch; I don't need an existing sketch.
+If I provide a working sketch, preserve its hardware setup
+unless we explicitly agree to change it.
+
+Keep the code simple. Don't invent library functions or
+claim you've tested firmware unless you have. Never include
+real passwords or API keys in code. Help me understand
+and fix errors one at a time. Once it works, help me decide
+what to improve next.
 ```
 
 Copy the resulting sketch into Arduino, verify or upload it, and test the change. If it fails to compile, share the relevant error with the coding assistant and ask for a correction, or re-upload your original working code.
